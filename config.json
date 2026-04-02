@@ -1,0 +1,5 @@
+{
+  "out": [
+    "xk6-influxdb=http://localhost:8086?org=1&bucket=k6&token=uCUTljNVzrbbv-EvIuqhMoENcc5koRIhYnGMWSEHJMHWjcEUriJypmyUeyCVUIJr70_ZWN8fBlcK_nRrdsZquA=="
+  ]
+}

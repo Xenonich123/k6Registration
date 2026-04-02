@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  influxdb:
+    image: influxdb:2.8.0
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminadminadmin
+      - DOCKER_INFLUXDB_INIT_ORG=1
+      - DOCKER_INFLUXDB_INIT_BUCKET=k6
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=uCUTljNVzrbbv-EvIuqhMoENcc5koRIhYnGMWSEHJMHWjcEUriJypmyUeyCVUIJr70_ZWN8fBlcK_nRrdsZquA==
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - influxdb
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:

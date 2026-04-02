@@ -4,30 +4,29 @@ import { SharedArray } from 'k6/data';
 import { Counter } from 'k6/metrics';
 import papaparse from 'https://jslib.k6.io/papaparse/5.1.1/index.js';
 
-// Авторизация
+// ramping-arrival-rate: timeUnit 13s + целый target ≈ «логические» HTTP/s (13 вызовов на buisnesFlow).
 export const options = {
   scenarios: {
-  
     buisnes: {
       executor: 'ramping-arrival-rate',
       exec: 'buisnesFlow',
-
-      startRate: 1,
-      timeUnit: '1s',
-
+      startRate: 5,
+      timeUnit: '13s',
       stages: [
-        { duration: '2m', target: 1 },
-        { duration: '2m', target: 2 },
-        { duration: '2m', target: 3 },
-        { duration: '2m', target: 4 },
-        { duration: '2m', target: 5 },
-        { duration: '2m', target: 6 },
-        { duration: '2m', target: 7 },
-        { duration: '2m', target: 8 },
+        { duration: '1m', target: 5 },
+        { duration: '1m', target: 10 },
+        { duration: '1m', target: 15 },
+        { duration: '1m', target: 20 },
+        { duration: '1m', target: 25 },
+        { duration: '1m', target: 30 },
+        { duration: '1m', target: 35 },
+        { duration: '1m', target: 40 },
+        { duration: '1m', target: 45 },
+        { duration: '1m', target: 50 },
+        { duration: '30s', target: 0 },
       ],
-
-      preAllocatedVUs: 30,
-      maxVUs: 100,
+      preAllocatedVUs: 50,
+      maxVUs: 200,
     },
   },
 };
